@@ -1,0 +1,44 @@
+[project]
+name = "desktop-controller"
+version = "0.1.0"
+description = "Control macOS using a generic game controller (Gyro Air Mouse, Shortcuts & Dictation)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "hidapi>=0.14.0",
+    "pyobjc-framework-cocoa>=11.0",
+    "pyobjc-framework-quartz>=11.0",
+]
+
+[project.scripts]
+desktop-controller = "desktop_controller.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
