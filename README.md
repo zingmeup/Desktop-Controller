@@ -1,27 +1,97 @@
-# Desktop Controller
+<p align="center">
+  <img src="assets/banner-hero.png" alt="Desktop Controller — Operate macOS with a game controller" width="100%" />
+</p>
 
-Operate your Mac with a **game controller** over Bluetooth or USB—combining Right Stick & 6-axis gyroscope pointing, 2D scrolling, a 4-layer customizable mapping engine, built-in macOS voice dictation, a native **Liquid Glass Quick-Action & Quick-Key Orb**, and a native **macOS Settings** app.
+<h1 align="center">Desktop Controller</h1>
 
-Runs in the macOS **Menu Bar** with a clean controller status icon (filled when active, outline when paused or disconnected).
+<p align="center">
+  <strong>Control macOS from your couch or desk using a game controller—with 6-axis gyro aiming, 4-layer shortcuts, and a native Liquid Glass Orb.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zingmeup/Desktop-Controller/actions/workflows/ci.yml">
+    <img src="https://github.com/zingmeup/Desktop-Controller/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+  </a>
+  <img src="https://img.shields.io/badge/macOS-14%2B%20(Liquid%20Glass%2026%2B)-black.svg" alt="macOS 14+" />
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB.svg" alt="Python 3.12+" />
+  <img src="https://img.shields.io/badge/Version-0.1.0-teal.svg" alt="Version 0.1.0" />
+</p>
 
 ---
 
-## Features
+## Why Desktop Controller?
 
-- **4-Layer Mapping Engine (`Base`, `ZL`, `ZR`, `ZL + ZR`):** Hold triggers to switch layers cleanly, plus built-in **Modifier-First** (`ZL = ⌘`, `L = ⌃`) and custom user profiles with **JSON Import / Export**.
-- **Dual Pointer (Right Stick + Gyroscope):** Thumb pointing with the Right Stick plus fine air-mouse aiming with the 6-axis gyroscope (zero-bias calibration, deadzone, EMA smoothing, flick acceleration, and `ZL + ZR` precision mode).
-- **Liquid Glass Quick-Action & Quick-Key Orbs (`+`):** Translucent radial menu (`NSGlassEffectView` on macOS 26+) with **2–12 customizable slices**, SF Symbol icons, tint presets, app launching, and custom shortcuts. Use **Right Stick** to choose a slice, **Left Stick** left/right to switch between Orbs, **`A`** to trigger, and **`B` / `L3`** to close.
-- **Native Keystroke & Mouse Click Recorder:** Capture any keyboard shortcut (including system hotkeys via `CGEventTap`) or modifier + mouse click (`Left`, `Right`, `Middle`) in a dedicated capture popover.
-- **Native macOS Settings App:** 4-section Sidebar UI (**Controller**, **Button Mapping**, **Pointer & Feel**, **Quick Action**) with instant auto-save at `~/.config/desktop-controller/config.json`.
+Standard macOS gamepad support only works inside games. **Desktop Controller** turns your controller into a full macOS input device—combining thumbstick & gyroscope pointing, smooth 2D scrolling, chorded editing shortcuts, macOS Voice Dictation, and a translucent radial launcher in a lightweight Menu Bar app.
 
 ---
 
-## Quick Start
+## Features at a Glance
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/feature-layers.png" alt="4-Layer Mapping Engine" width="100%" />
+      <br />
+      <strong>4-Layer Mapping Engine</strong>
+      <br />
+      Hold <code>ZL</code>, <code>ZR</code>, or <code>ZL + ZR</code> to switch cleanly between <strong>Base</strong>, <strong>Text/Edit</strong>, <strong>Clipboard</strong>, and <strong>System/Spaces</strong> layers—plus a built-in <strong>Modifier-First</strong> (<code>ZL = ⌘</code>, <code>L = ⌃</code>) profile and full JSON Import/Export.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/feature-orb.png" alt="Liquid Glass Quick-Action & Quick-Key Orb" width="100%" />
+      <br />
+      <strong>Liquid Glass Quick-Action &amp; Quick-Key Orbs</strong>
+      <br />
+      Press <code>+</code> to summon a native frosted radial menu (<code>NSGlassEffectView</code> on macOS 26+) with <strong>2–12 customizable slices</strong>. Use <strong>Right Stick</strong> to pick a slice, <strong>Left Stick</strong> left/right to switch between Quick Action &amp; Quick Key, and <code>A</code> to run.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/feature-pointer.png" alt="Dual Pointer: Right Stick + 6-Axis Gyroscope" width="100%" />
+      <br />
+      <strong>Dual Pointer (Right Stick + 6-Axis Gyro)</strong>
+      <br />
+      Relaxed thumb pointing with the Right Stick paired with fine air-mouse aiming from the gyroscope—featuring automatic zero-bias calibration, deadzone, EMA smoothing, flick acceleration, and <code>0.35×</code> precision mode.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/feature-recorder.png" alt="Native Settings App & Keystroke/Click Recorder" width="100%" />
+      <br />
+      <strong>Native Settings &amp; Keystroke / Click Recorder</strong>
+      <br />
+      Configure every button, stick mode, D-Pad 4-way preset, and Orb slice in a 4-section macOS Sidebar app. Record any keyboard shortcut (even system hotkeys) or modifier + mouse click (<code>⌘Click</code>, <code>Right Click</code>, <code>Middle Click</code>) in the capture popover.
+    </td>
+  </tr>
+</table>
+
+---
+
+## How to Use
+
+### 1. Install & Launch
 
 ```bash
 uv sync
 uv run desktop-controller
 ```
+
+### 2. Grant Accessibility Access
+
+On first launch, allow **Accessibility** access in **System Settings → Privacy & Security → Accessibility** (or click **Grant Access…** in **Settings → Controller**) so `CGEvent` can move the cursor, click, and dispatch shortcuts.
+
+### 3. Connect & Control
+
+Pair your controller over Bluetooth or USB. The Menu Bar icon shows a **filled controller** when active and an **outline controller** when paused or searching.
+
+| Quick Action | Input |
+| :--- | :--- |
+| **Open / Close Quick Orb** | Press **`+`** (or **`B` / `L3`** to dismiss) |
+| **Choose Orb Slice / Switch Orbs** | **Right Stick** to choose slice · **Left Stick** L/R to switch Orb |
+| **Recalibrate Gyroscope** | Press **`L3 + R3`** |
+| **Recenter Cursor** | Press **`R3`** |
+| **Pause / Resume Controller** | Press **`Home`** |
+| **Open Settings Window** | Click Menu Bar icon → **Settings…** (or run with `--settings`) |
 
 ### CLI Options
 
@@ -30,13 +100,10 @@ uv run desktop-controller
 | `--settings` | Open the native Settings window on launch |
 | `--headless` | Run without a Menu Bar icon or GUI windows |
 | `--sensitivity <N>` | Override gyro cursor sensitivity |
-| `--flip-x` | Invert horizontal gyro axis |
-| `--no-flip-y` | Disable default vertical gyro inversion |
+| `--flip-x` / `--no-flip-y` | Invert horizontal gyro axis or disable vertical inversion |
 | `--no-rumble` | Disable tactile rumble feedback |
-| `--debug` | Print live raw HID button bytes, layer state, and actions |
-| `--sniff` | Sniff raw HID byte diffs from the connected controller |
-
-> **macOS Permissions:** Grant **Accessibility** access (`System Settings → Privacy & Security → Accessibility`) when prompted so `CGEvent` can move the cursor, click, and dispatch shortcuts.
+| `--debug` | Print live HID button state, active layer, and dispatched actions |
+| `--sniff` | Inspect raw HID byte diffs from the connected controller |
 
 ---
 
@@ -55,7 +122,14 @@ uv run desktop-controller
 | **`+` / `-`** | Quick Action Orb / Toggle Gyro | — | — | — |
 | **`Capture` / `Home`** | Voice Dictation / Pause-Resume | — | — | — |
 
-*(All layers, stick modes, D-Pad 4-way presets, chords, and profiles can be customized in **Settings → Button Mapping**.)*
+*(Every layer, stick role, D-Pad 4-way preset, chord, and profile is customizable in **Settings → Button Mapping**.)*
+
+---
+
+## Privacy & Local-First
+
+- **100% local:** Zero network requests, telemetry, or cloud dependencies.
+- **Local persistence:** Settings, custom profiles, and Orb slices are saved to `~/.config/desktop-controller/config.json`.
 
 ---
 
